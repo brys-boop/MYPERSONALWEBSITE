@@ -1,32 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brian Bactol - About</title>
-    <style>
-        body { margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; text-align: center; }
-        nav { background-color: #143d6c; display: flex; justify-content: flex-start; padding: 0 20px; }
-        nav a { color: #ffffff; text-decoration: none; padding: 14px 20px; font-size: 16px; }
-        nav a:hover, nav a.active { background-color: #0f2d52; border-bottom: 3px solid #ffcc00; }
-        .container { max-width: 800px; margin: 60px auto 0 auto; padding: 20px; }
-        h1 { font-size: 36px; margin-bottom: 20px; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Bactol - About</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body { 
+    margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; 
+    text-align: center; color: #ffffff; 
+    background-image: url('Moonlit Blueflower Dreamscape.png'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat; 
+    background-attachment: fixed; min-height: 100vh; 
+} 
+nav { background-color: rgba(20, 61, 108, 0.9); display: flex; justify-content: flex-start; padding: 0 20px; } 
+nav a { color: #ffffff; text-decoration: none; padding: 14px 20px; font-size: 16px; } 
+nav a:hover, nav a.active { background-color: #0f2e52; border-bottom: 3px solid #ffcc00; } 
+
+.page-title { 
+    font-family: 'Cinzel', 'Georgia', serif; font-size: 54px; font-weight: 700; 
+    text-transform: uppercase; letter-spacing: 14px; margin: 55px auto 40px auto; 
+    display: inline-flex; align-items: center; gap: 20px; 
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%); 
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)); 
+} 
+
+/* ========== ABOUT LAYOUT ========== */
+.about-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    padding: 0 30px;
+    flex-wrap: wrap;
+}
+
+/* LEFT SIDE - PROFILE */
+.profile-side {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 4px solid #ffcc00;
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+.profile-name {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 10px 0;
+    letter-spacing: 2px;
+}
+
+.profile-course {
+    font-size: 16px;
+    color: #c8ddff;
+    margin-bottom: 30px;
+}
+
+/* RIGHT SIDE - INFO CARDS */
+.info-side {
+    flex: 2;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-card {
+    background: rgba(10, 30, 60, 0.65);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 25px 30px;
+    border: 2px solid rgba(255, 204, 0, 0.25);
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.info-card:hover {
+    border-color: #ffcc00;
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.2);
+    transform: translateY(-3px);
+}
+
+.info-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 15px 0;
+    letter-spacing: 2px;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-card ul li {
+    font-size: 15px;
+    color: #e8f1ff;
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Gold star bullet */
+.info-card ul li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #ffcc00;
+    font-size: 14px;
+}
+
+/* Quote card */
+.quote-card {
+    background: linear-gradient(135deg, rgba(255, 204, 0, 0.15), rgba(10, 30, 60, 0.65));
+    border: 2px solid rgba(255, 204, 0, 0.4);
+}
+
+.quote-card p {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: #ffe680;
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+/* FOOTER */
+footer { margin-top: 40px; text-align: center; }
+.subfooter { background: rgba(20, 61, 108, 0.9); padding: 15px; margin: 0; }
+.textPreset1 { color: #e8f1ff; font-size: 14px; }
+
+@media (max-width: 900px) {
+    .about-wrapper { flex-direction: column; align-items: center; }
+    .page-title { font-size: 36px; letter-spacing: 8px; }
+}
+</style>
 </head>
 <body>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
-    <div class="container">
-        <h1>About Me</h1>
-        <p>Welcome to my page! I am Brian Bactol, a Grade 12 student from section Cooper.</p>
+<h1 class="page-title">ABOUT ME</h1>
+
+<div class="about-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="profile-side">
+        <img src="0e773364-a54a-437a-b9a0-ebe07d33752f.jpg" alt="Brian Bactol" class="profile-pic"> <!-- PALITAN MO PIC MO -->
+        <h2 class="profile-name">Hello, I'm Brian Bactol!</h2>
+        <p class="profile-course">ICT Programming | Grade 12 - Cooper</p>
     </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="info-side">
+        
+        <!-- GOALS -->
+        <div class="info-card">
+            <h3>MY GOALS</h3>
+            <ul>
+                <li>Finish Senior High and pursue College in IT/Computer Science</li>
+                <li>Become a Full-Stack Web Developer and Freelancer</li>
+                <li>Build my own website and apps that help people</li>
+                <li>Support my family and give back in the future</li>
+            </ul>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="info-card">
+            <h3>ACHIEVEMENTS</h3>
+            <ul>
+                <li><strong>Academic:</strong> With Honors in Grade 10 & 11</li>
+                <li><strong>Skills:</strong> Self-taught in HTML, CSS, and Web Design</li>
+                <li><strong>Project:</strong> Created my first personal website</li>
+                <li><strong>Mindset:</strong> Never give up even when coding is hard</li>
+            </ul>
+        </div>
+
+        <!-- FAVORITES -->
+        <div class="info-card">
+            <h3>FAVORITES</h3>
+            <ul>
+                <li><strong>Music:</strong> Lo-fi, OPM, and coding playlists</li>
+                <li><strong>Shows/Movies:</strong> Tech, Sci-fi, and Anime</li>
+                <li><strong>Hobbies:</strong> Coding, Editing, Gaming, Reading</li>
+                <li><strong>Inspiration:</strong> Turning ideas into websites</li>
+            </ul>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="info-card quote-card">
+            <p>"Every bug I fix makes me one step closer to my dream."</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p class="subfooter"><strong class="textPreset1">2026 Brian Bactol | Grade 12 - Cooper | Teacher: Ma'am Jovy</strong></p>
+</footer>
 
 </body>
 </html>
