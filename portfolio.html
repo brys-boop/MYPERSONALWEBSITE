@@ -1,81 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page</title>  
-    <link rel="stylesheet" href="grid.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Bactol - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
 
-    * { margin:0; padding:0; box-sizing:border-box; }
+body { 
+    background-image: url('Moonlit Blueflower Dreamscape.png'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat; 
+    background-attachment: fixed; min-height: 100vh; 
+    color: #ffffff; font-family: 'Poppins', sans-serif;
+} 
 
- 
-  nav { background:#143d6c; display:flex; }
-  nav ul { list-style:none !important; display:flex !important; }
-  nav ul li a { color:white !important; text-decoration:none; padding:15px 20px; font-family:'Poppins', sans-serif; display:block; }
-  nav ul li a:hover, .active { background:#143d6c }
+/* NAV */
+nav { background: rgba(20, 61, 108, 0.9); display:flex; justify-content: flex-start; padding: 0 20px; } 
+nav ul { list-style:none; display:flex; } 
+nav ul li a { color:white; text-decoration:none; padding:14px 20px; display:block; transition: all 0.3s; } 
+nav ul li a:hover, .active { background:#0f2e52; border-bottom: 3px solid #ffcc00; } 
 
-  
-  body { background:#fff8e1; }
+/* HEADER */
+h1 { 
+    font-family:'Cinzel', serif; font-size:54px; color:#fff; text-align:center; 
+    margin-top:50px; letter-spacing:14px; text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%); 
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)); 
+} 
+h2 { 
+    font-family:'Poppins', sans-serif; color:#e8f1ff; text-align:center; 
+    font-size: 18px; margin-bottom: 50px; letter-spacing: 3px;
+}
 
-  h1 {
-    font-family:'Playfair Display', serif;
-    font-size:42px;
-    color:black !important;
-    text-align:center;
-    margin-top:30px;
-    letter-spacing:1px;
-  }
+/* ========== MAS MALIIT AT TRANSPARENT ========== */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* MAS MALIIT */
+    gap: 20px; /* MAS MAKITID */
+    max-width: 1100px; /* MAS MAKITID */
+    margin: 0 auto 80px auto;
+    padding: 0 30px;
+}
 
-  h2, h3, p {
-    font-family:'Poppins', sans-serif;
-    color:black !important;
-    text-align:center;
-  }
+.portfolio-card {
+    background: rgba(10, 30, 60, 0.35); /* MAS TRANSPARENT FROM 0.7 to 0.35 */
+    backdrop-filter: blur(12px);
+    border-radius: 15px; /* MAS MALIIT */
+    padding: 22px 18px; /* MAS MALIIT */
+    border: 1px solid rgba(255, 204, 0, 0.2); /* MAS NIPIS */
+    position: relative;
+    min-height: 90px; /* MAS MABABA */
+    transition: all 0.4s;
+    cursor: pointer;
+}
 
-  p { font-size:15px; letter-spacing:2px; }
+/* Gold glow on hover */
+.portfolio-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    background: linear-gradient(45deg, #ffcc00, #ffe680, #ffcc00);
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.portfolio-card:hover::before {
+    opacity: 0.8;
+}
 
- 
-  .box, .card {
-    background:#143d6c;
-    color:black !important;
-    font-family:'Poppins', sans-serif;
-    font-weight:600;
-    font-size:18px;
-    border-radius:12px;
-  }
-    </style>
+.portfolio-card:hover {
+    transform: translateY(-8px); /* MAS KONTI LANG TAAS */
+    background: rgba(20, 61, 108, 0.5); /* MAS KITA ONTI */
+    box-shadow: 0 12px 30px rgba(255, 204, 0, 0.25);
+}
+
+.portfolio-card .link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px; /* MAS MALIIT */
+    letter-spacing: 1.2px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio-card:hover .link {
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+}
+
+/* Placeholder */
+.portfolio-card.coming-soon {
+    opacity: 0.4;
+}
+.portfolio-card.coming-soon:hover {
+    transform: none;
+    box-shadow: none;
+}
+.portfolio-card.coming-soon::before { display: none; }
+
+/* FOOTER */
+footer { margin-top: 40px; text-align: center; }
+.subfooter { background: rgba(20, 61, 108, 0.9); padding: 15px; margin: 0; }
+.textPreset1 { color: #e8f1ff; font-size: 14px; }
+
+@media (max-width: 768px) {
+    h1 { font-size: 36px; letter-spacing: 8px; }
+    .container { grid-template-columns: repeat(2, 1fr); padding: 0 20px; }
+}
+</style>
 </head>
 <body>
-  <nav> 
-    <class="navbar" role="navigation" aria-label="Main Navigation"> 
-        <ul class="nav-list"> 
-            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li> 
-            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li> 
-            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li> 
-            <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li> 
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-    </nav>
-    <center>
-        <h1 class = "gradientTextHeader">My Portfolio</h1>
-		<h1 class = "myFont"> 12 - Cooper </h1>
-		<main class="container">
-        <div class="box"><a href="class.html" class="link"><b>Class Schedule</b></a></div>
-        <div class="box"><a href="form.html" class="link"><b>Forms</b></a></div>
-        <div class="box"><a href="login.html" class="link"><b>Login Form</b></a></div>
-        <div class="box"><a href="java.html" class="link"><b>Console Example</b></a></div>
-        <div class="box"><a href="calculator.html" class="link"><b>Discount Calculator</b></a></div>
-        <div class="box"><a href="netframe.html" class="link"><b>DotNet Framework</b></a></div>
-        <div class="box"><a href="><b>Students Data</b></a></div>
-       <div class="box"><a href="carousel.html" class="link"><b>save grade</b></a></div>
-     <div class="box"><a href="jquery.html" class="link"><b>carousel</b></a></div>
-			<div class="box"><a href="draganddrop.html" class="link"><b>drag & drop</b></a></div>
-        <div class="box"><a href="netframe.html" class="link"><b>DotNet Framework</b></a></div>
-        <div class="box"><a class="link">PLACEHOLDER</a></div>
-        <div class="box"><a class="link">PLACEHOLDER</a></div>
-        <div class="box"><a class="link">PLACEHOLDER</a></div>
-    </main>
+
+<nav role="navigation" aria-label="Main Navigation">
+    <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<h1>My Portfolio</h1>
+<h2>Grade 12 - Cooper</h2>
+
+<main class="container">
+    
+    <div class="portfolio-card">
+        <a href="class.html" class="link"><b>Class Schedule</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="form.html" class="link"><b>Forms</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="login.html" class="link"><b>Login Form</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="java.html" class="link"><b>Console Example</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="calculator.html" class="link"><b>Discount Calculator</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="netframe.html" class="link"><b>DotNet Framework</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="students.html" class="link"><b>Students Data</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="carousel.html" class="link"><b>Save Grade</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="jquery.html" class="link"><b>JQuery Carousel</b></a>
+    </div>
+
+    <div class="portfolio-card">
+        <a href="draganddrop.html" class="link"><b>Drag & Drop</b></a>
+    </div>
+    
+    <!-- PLACEHOLDERS -->
+    <div class="portfolio-card coming-soon">
+        <a class="link"><b>Coming Soon</b></a>
+    </div>
+
+    <div class="portfolio-card coming-soon">
+        <a class="link"><b>Coming Soon</b></a>
+    </div>
+
+</main>
+
+<footer>
+    <p class="subfooter"><strong class="textPreset1">2026 Brian Bactol | Grade 12 - Cooper | Teacher: Ma'am Jovy</strong></p>
+</footer>
+
 </body>
 </html>
-
