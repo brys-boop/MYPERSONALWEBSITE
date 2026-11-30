@@ -1,63 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brian Bactol - Home</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Bactol - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* IYONG CSS */
+body { 
+    margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; 
+    text-align: center; color: #ffffff; 
+    background-image: url('Moonlit Blueflower Dreamscape.png'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat; 
+    background-attachment: fixed; min-height: 100vh; 
+} 
+nav { background-color: rgba(20, 61, 108, 0.9); display: flex; justify-content: flex-start; padding: 0 20px; } 
+nav a { color: #ffffff; text-decoration: none; padding: 14px 20px; font-size: 16px; } 
+nav a:hover, nav a.active { background-color: #0f2e52; border-bottom: 3px solid #ffcc00; } 
+
+.page-title { 
+    font-family: 'Cinzel', 'Georgia', serif; font-size: 54px; font-weight: 700; 
+    text-transform: uppercase; letter-spacing: 14px; margin: 55px auto 25px auto; 
+    display: inline-flex; align-items: center; gap: 20px; 
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%); 
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)); 
+} 
+.page-title::before, .page-title::after { 
+    content: ""; width: 60px; height: 2px; 
+    background: linear-gradient(90deg, transparent, #ffcc00, transparent); 
+} 
+
+/* FLEX WRAPPER PARA SA 3 COLUMNS */
+.main-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 0 20px;
+    max-width: 1350px;
+    margin: 15px auto 50px auto;
+}
+
+.container { 
+    flex: 1;
+    max-width: 650px; 
+    padding: 35px 30px; 
+    background-color: rgba(10, 30, 60, 0.55); 
+    border-radius: 12px; 
+    border: 1px solid rgba(255, 255, 255, 0.12); 
+} 
+.container p { 
+    font-size: 18px; line-height: 1.7; color: #e8f1ff; 
+    margin: 0; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
+} 
+
+/* ========== PINALAKI NG ONTI YUNG SHORTCUT ========== */
+.side-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 40px;
+}
+
+.mini-card {
+    width: 150px; /* PINALAKI FROM 120px to 150px */
+    background: rgba(10, 30, 60, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 18px 12px; /* PINALAKI DIN PADDING */
+    text-align: center;
+    border: 2px solid rgba(255, 204, 0, 0.3);
+    transition: all 0.3s;
+}
+
+.mini-card:hover {
+    transform: translateY(-4px);
+    border-color: #ffcc00;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+}
+
+.mini-card h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; /* PINALAKI FROM 11px to 14px */
+    background: linear-gradient(180deg, #ffffff 30%, #ffe680 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 10px 0;
+    letter-spacing: 1.5px;
+}
+
+.mini-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffe680, #ffcc00);
+    color: #0a1e3c;
+    text-decoration: none;
+    padding: 8px 16px; /* PINALAKI DIN BUTTON */
+    border-radius: 20px;
+    font-size: 12px; /* PINALAKI FROM 10px to 12px */
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+}
+
+/* ========== FOOTER MO BINABALIK ========== */
+footer {
+    margin-top: 60px;
+    text-align: center;
+}
+.footerbg {
+    background-color: rgba(20, 61, 108, 0.9);
+    padding: 20px;
+}
+.footerHeader {
+    color: #ffcc00;
+    font-size: 24px;
+    margin: 0;
+    font-family: 'Cinzel', serif;
+}
+.socialsNavBar {
+    padding: 20px;
+    background: rgba(10, 30, 60, 0.7);
+}
+.socialsNav-List {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+.socials .link {
+    color: #e8f1ff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+    font-size: 16px;
+}
+.socials .link:hover {
+    color: #ffcc00;
+}
+.subfooter {
+    background: rgba(20, 61, 108, 0.9);
+    padding: 15px;
+    margin: 0;
+}
+.textPreset1 {
+    color: #e8f1ff;
+    font-size: 14px;
+}
+
+/* SA MOBILE MAGIGING 2x2 SA BABA */
+@media (max-width: 1050px) {
+    .main-wrapper { flex-direction: column; align-items: center; }
+    .side-mini { flex-direction: row; gap: 15px; padding-top: 0; }
+    .mini-card { width: 160px; }
+}
+</style>
 </head>
 <body>
 
-    <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+<nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+</nav>
 
-    <h1 class="page-title">HOME</h1>
+<h1 class="page-title">HOME</h1>
 
+<!-- 3 COLUMNS: LEFT BUTTONS | QUOTE | RIGHT BUTTONS -->
+<div class="main-wrapper">
+    
+    <!-- LEFT SIDE - 2 CARDS -->
+    <div class="side-mini">
+        <div class="mini-card">
+            <h4>ABOUT</h4>
+            <a href="about.html" class="mini-btn">Explore</a>
+        </div>
+        <div class="mini-card">
+            <h4>GALLERY</h4>
+            <a href="gallery.html" class="mini-btn">View</a>
+        </div>
+    </div>
+
+    <!-- CENTER - QUOTE MO -->
     <div class="container">
         <p>
-            Every great achievement begins with the courage to start and the curiosity to keep learning. 
-            As a student exploring the world of programming and web development, I believe that every line 
-            of code is a small step toward turning ideas into reality. Challenges and errors along the way 
-            are not setbacks—they are lessons that sharpen my problem-solving skills and push me to grow 
-            stronger, more creative, and more determined every single day.
+            My journey into programming and web development is driven by curiosity, creativity, and a passion for learning new things. I see technology as a way to transform simple ideas into something meaningful and useful. Along the way, I may encounter challenges and make mistakes, but each one helps me gain knowledge, develop new skills, and become better at what I do. I believe that growth comes from patience, practice, and the willingness to keep going, even when things get difficult. With every project I create, I am one step closer to achieving my goals and building a future in the world of technology.
         </p>
     </div>
 
-    <footer>
-        <div class="footerbg">
-            <h2 class="footerHeader">Let's Connect!</h2>
-    
+    <!-- RIGHT SIDE - 2 CARDS -->
+    <div class="side-mini">
+        <div class="mini-card">
+            <h4>PORTFOLIO</h4>
+            <a href="portfolio.html" class="mini-btn">Projects</a>
         </div>
+        <div class="mini-card">
+            <h4>CONTACT</h4>
+            <a href="contact.html" class="mini-btn">Message</a>
+        </div>
+    </div>
 
-        <nav class="socialsNavBar" role="navigation" aria-label="Social Links">
-            <ul class="socialsNav-List">
-                <li class="socials">
-                    <a href="https://github.com/brys-boop/MYPERSONALWEBSITE/blob/main/portfolio.html" target="_blank" class="link">
-                        <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        <strong>GitHub</strong>
-                    </a>
-                </li>
-                <li class="socials">
-                    <a href="https://www.facebook.com/profile.php?id=61596401604676&rdid=K7h0HrPXiKavrNMd&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F156hxixdUry%2F#" target="_blank" class="link">
-                        <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
-                        </svg>
-                        <strong>Facebook</strong>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+</div>
 
-        <p class="subfooter"><strong class="textPreset1">2026 Brian Bactol | Grade 12 - Cooper | Teacher: Ma'am Jovy</strong></p>
-    </footer>
+<!-- BINABALIK NA FOOTER -->
+<footer>
+    <div class="footerbg">
+        <h2 class="footerHeader">Let's Connect!</h2>
+    </div>
+    <nav class="socialsNavBar" role="navigation" aria-label="Social Links">
+        <ul class="socialsNav-List">
+            <li class="socials">
+                <a href="https://github.com/brys-boop/MYPERSONALWEBSITE/blob/main/portfolio.html" target="_blank" class="link">
+                    <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <strong>GitHub</strong>
+                </a>
+            </li>
+            <li class="socials">
+                <a href="https://www.facebook.com/profile.php?id=61596401604676&rdid=K7h0HrPXiKavrNMd&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F156hxixdUry%2F#" target="_blank" class="link">
+                    <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                    </svg>
+                    <strong>Facebook</strong>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <p class="subfooter"><strong class="textPreset1">2026 Brian Bactol | Grade 12 - Cooper | Teacher: Ma'am Jovy</strong></p>
+</footer>
 
 </body>
 </html>
